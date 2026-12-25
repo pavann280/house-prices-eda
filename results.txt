@@ -1,0 +1,36 @@
+Rows, columns: (1460, 81)
+Missing values by field
+PoolQC         1453
+MiscFeature    1406
+Alley          1369
+Fence          1179
+MasVnrType      872
+FireplaceQu     690
+LotFrontage     259
+GarageType       81
+dtype: int64
+Price skew before and after log1p: 1.8828757597682129 0.12134661989685333
+             size    median
+OverallQual                
+1               2   50150.0
+2               3   60000.0
+3              20   86250.0
+4             116  108000.0
+5             397  133000.0
+6             374  160000.0
+7             319  200141.0
+8             168  269750.0
+9              43  345000.0
+10             18  432390.0
+Large, low-priced sales: 2
+Holdout year and counts: 2010 1285 175
+Median MAE 55485
+Ridge MAE 22384
+              size     mean
+Neighborhood               
+NAmes           33  18655.0
+Sawyer          16  17998.0
+OldTown         14  15852.0
+Edwards         11  13535.0
+CollgCr         13  12931.0
+SawyerW         13  11034.0
