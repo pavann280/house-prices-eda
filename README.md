@@ -15,6 +15,14 @@ I trained on 1,285 sales through 2009 and reserved all 175 sales from 2010. The 
 
 The model reduced error by **59.7%**. It uses overall quality, living area, construction year, garage capacity, basement area and neighborhood. The pipeline learns scaling and category encoding on earlier sales only. Among neighborhoods with at least ten holdout sales, average error ranged from $11,034 in SawyerW to $18,655 in NAmes. The small groups make these estimates sensitive to individual sales.
 
+## Was the improvement concentrated in a few expensive sales?
+
+Ridge came closer on **143 of 175 homes**. The average reduction in absolute error was **$33,100 per sale** using unrounded predictions. The paired 95% bootstrap interval ran from **$26,216 to $40,288**.
+
+[Inspect the comparison in analysis.py](analysis.py) · [Read the full output](results.txt)
+
+For each of 5,000 resamples, the script draws 175 sales with replacement and compares the two models on the same homes. A positive difference favors Ridge. Both models stay fixed, so the interval captures variation among 2010 sales. It cannot quantify a future housing market shift or the effect of retraining.
+
 ## Explore the data
 
 [Open the notebook](House_Price_EDA.ipynb) · [See the complete run](results.txt) · [Inspect the benchmark](analysis.py)

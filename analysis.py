@@ -31,11 +31,20 @@ def analyze(path):
         ("scaled", StandardScaler(), numeric),
         ("district", OneHotEncoder(handle_unknown="ignore"), ["Neighborhood"])
     ])
+    errors = {}
     for name, model in [("Median", DummyRegressor(strategy="median")),
                         ("Ridge", make_pipeline(transform, Ridge(alpha=10)))]:
         model.fit(train[fields], train.SalePrice)
         pred = model.predict(test[fields])
         print(name, "MAE", round(mean_absolute_error(test.SalePrice, pred)))
+        errors[name] = np.abs(test.SalePrice.to_numpy() - pred)
+    # Compare both predictions on each sampled sale, preserving their pairing.
+    gain = errors["Median"] - errors["Ridge"]
+    rng = np.random.default_rng(42)
+    draws = rng.choice(gain, size=(5000, len(gain)), replace=True).mean(axis=1)
+    low, high = np.percentile(draws, [2.5, 97.5])
+    print(f"Mean saving in absolute error: ${gain.mean():,.0f} (95% interval ${low:,.0f} to ${high:,.0f})")
+    print(f"Ridge closer on {(gain > 0).sum()} of {len(test)} sales, ties: {(gain == 0).sum()}")
     test["absolute_error"] = abs(test.SalePrice - pred)
     print(test.groupby("Neighborhood").absolute_error.agg(["size","mean"]).query("size >= 10").sort_values("mean", ascending=False).round())
     return data

@@ -26,6 +26,8 @@ Large, low-priced sales: 2
 Holdout year and counts: 2010 1285 175
 Median MAE 55485
 Ridge MAE 22384
+Mean saving in absolute error: $33,100 (95% interval $26,216 to $40,288)
+Ridge closer on 143 of 175 sales, ties: 0
               size     mean
 Neighborhood               
 NAmes           33  18655.0
